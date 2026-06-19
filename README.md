@@ -29,3 +29,17 @@ Since this app prioritizes 100% local privacy, the AI runs entirely on your own 
    python -m http.server 8000
    ```
 4. Open your browser and navigate to `http://localhost:8000` to begin calibrating with Hedwig.
+
+## Using a Different AI Model
+
+This application is designed to be highly modular. By default, it uses `llama3.2:1b`, but it will natively work with **any model** available on Ollama! 
+
+To switch to a different model:
+1. Download running your desired model in Ollama (e.g., `ollama run mistral` or `ollama run qwen`).
+2. Open `app.js` in a text editor.
+3. Locate the `fetchOllamaResponse()` function (around line 63).
+4. Change the `model:` string to match your new model:
+   ```javascript
+   model: 'mistral', // Change this to any model you have downloaded!
+   ```
+5. Refresh the page, and Hedwig will now be powered by your new model.
