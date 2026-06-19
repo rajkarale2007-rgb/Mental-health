@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedwig - ProArt Version</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Landing Page -->
+  <div class="landing-overlay" id="landing-page">
+    <div class="landing-card">
+      <div class="modal-accent"></div>
+      <h2>INITIALIZING PERCEPTION</h2>
+      <p>Select the primary ecosystem requiring analysis today.</p>
+      <div class="context-picker" id="context-picker">
+        <button data-context="Academic/College Stress">ACADEMIC / COLLEGE STRESS</button>
+        <button data-context="Personal Life/Relationships">PERSONAL LIFE / RELATIONSHIPS</button>
+        <button data-context="General Cognitive Load">GENERAL COGNITIVE LOAD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Mood Check-in Modal (Hidden initially) -->
+  <div class="modal-overlay hidden" id="mood-modal">
+    <div class="modal-card">
+      <div class="modal-accent"></div>
+      <h2>CALIBRATION REQUIRED</h2>
+      <p>Log current emotional status to initialize session.</p>
+      <div class="emoji-picker" id="emoji-picker">
+        <button data-mood="great">Optimal</button>
+        <button data-mood="good">Stable</button>
+        <button data-mood="okay">Neutral</button>
+        <button data-mood="stressed">Stressed</button>
+        <button data-mood="bad">Critical</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Chat Wrapper (Hidden initially) -->
+  <div class="chat-container hidden" id="chat-container">
+    <header class="chat-header">
+      <div class="header-content">
+        <img src="hedwig_avatar.png" class="mascot-avatar" alt="Hedwig">
+        <div class="header-info">
+          <h1>HEDWIG</h1>
+          <p>INTELLIGENT COMPANION</p>
+        </div>
+      </div>
+      <div class="mode-selector">
+        <select id="chat-mode">
+          <option value="vent">VENT MODE</option>
+          <option value="advice">ADVICE MODE</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="chat-history" id="chat-history">
+      <div class="chat-panel hedwig-msg">
+        <div class="panel-header">System.Hedwig</div>
+        <div class="msg-content">Hoot. I am Hedwig. Context established. What requires processing today?</div>
+      </div>
+    </div>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator hidden" id="typing-indicator">
+      <div class="gold-pulse"></div>
+      <span>HEDWIG IS PROCESSING...</span>
+    </div>
+
+    <form class="chat-input-area" id="chat-form">
+      <input type="text" id="user-input" placeholder="Initialize inquiry..." autocomplete="off">
+      <button type="submit">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
